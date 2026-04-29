@@ -1,5 +1,8 @@
 console.log("test")
 
+let humanScore = 0;
+let computerScore = 0;
+
 function getComputerChoice(max){
    return Math.floor(Math.random() * max);
 }
@@ -22,12 +25,17 @@ else {
     console.log(computerChoice); 
     }
 
-//function getHumanChoice(){
-    let humanChoice = prompt("Please enter 'rock', 'paper' or 'scissors':");  
-        console.log(humanChoice)
-//}
+function getHumanChoice(){
+    let humanChoice = prompt("Please enter 'rock', 'paper' or 'scissors':").toLowerCase;
+    return humanChoice;  
+        }
    
-//getHumanChoice()
+console.log(getHumanChoice())
+
+
+
+function playRound(humanChoice, computerChoice) {
+  // your code here!
 
 if (humanChoice != computerChoice) {
     if (humanChoice === "rock"){
@@ -65,4 +73,13 @@ if (humanChoice != computerChoice) {
 else {
     console.log("It's a tie!")
 }
-   // let choice = ["rock", "paper", "scissors"];
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
+
+
+
+   // let choice = ["rock", "paper", "scissors"];*/
