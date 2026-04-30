@@ -1,7 +1,7 @@
 console.log("test")
 
-//let humanCount = 0;
-//let computerCount = 0;
+let humanScore = 0;
+let computerScore = 0;
 
 function getComputerChoice(){
     function getRandomNumber(max){
@@ -10,12 +10,10 @@ function getComputerChoice(){
 
     let i = getRandomNumber(3)
     console.log(i);
-    if (i === 0) {console.log("rock")}
-    else if (i === 1) {console.log("paper");}
-    else {console.log("scissors");}
+    if (i === 0) {return "rock"; console.log("rock")}
+    else if (i === 1) {return "paper"; console.log("paper");}
+    else {return "scissors"; console.log("scissors");}
         }
-    
-getComputerChoice()
 
 function getHumanChoice(){
     return prompt("Please enter 'rock', 'paper' or 'scissors':").toLowerCase(); 
@@ -25,22 +23,31 @@ function playRound(humanChoice, computerChoice) {
   // your code here!
 
     if (humanChoice != computerChoice) {
-            if (humanChoice === "rock" && computerChoice === 'paper'
-                || humanChoice === "scissors" && computerChoice === "rock"
-                || humanChoice === "paper" && computerChoice === " scissors"
-            ){
-            console.log("Computer wins!")
-            }
-            else (console.log("User wins!"))
-            }
+            if ((humanChoice === "rock" && computerChoice === 'paper')
+                || (humanChoice === "scissors" && computerChoice === "rock")
+                || (humanChoice === "paper" && computerChoice === " scissors")){
+                console.log("Computer wins!");
+                computerScore++; //NIET 'let computerScore = computerScore + 1', want dan declareer je een lokale variabele en daarmee overschrijf je nooit de globaal geinitialiseerde waarden. 
+                }
+            else {console.log("User wins!");
+                humanScore++;
+                }
+    }
     else (console.log("It's a tie!"))
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+function playGame(){   
+    for (let i = 0; i < 5; i++){
+        const humanSelection = getHumanChoice(); // binnen playGame, omdat anders het spel niet vijf keer gespeeld wordt.
+        const computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+        console.log(humanSelection, computerSelection);   
+        console.log(`Score: ${humanScore}, ${computerScore}`)
+    }
+}
 
+playGame()
 
 
    // let choice = ["rock", "paper", "scissors"];*/
